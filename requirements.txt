@@ -1,0 +1,7 @@
+# Project 6 notebooks.
+numpy
+matplotlib
+torch
+gymnasium[box2d]
+pillow
+jupyter
