@@ -1,7 +1,8 @@
-# reinforcement learning agents for project 6: tabular q-learning, dqn, and reinforce.
+# reinforcement learning agents for project 6: tabular q-learning, dqn, reinforce, and
+# epsilon-greedy and ucb on a multi-armed bandit.
 #
 # you read this file but do not edit it. the notebooks call train_q_learning, train_dqn,
-# and train_reinforce with the settings you choose.
+# train_reinforce, and run_bandit with the settings you choose.
 #
 # dqn is adapted from the university of waterloo cs486/686 winter 2026 assignment 4 (reinforcement learning) dqn code.
 #
@@ -350,3 +351,76 @@ def record_gif(env_name, act, seed, max_steps=1000, every=2, scale=0.5, fps=25):
     palette[0].save(out, format="GIF", save_all=True, append_images=palette[1:],
                     duration=int(1000 * every / fps), loop=0, optimize=True)
     return out.getvalue(), total
+
+
+# ---------------------------------------------------------------------------
+# multi-armed bandit: epsilon-greedy and ucb
+# ---------------------------------------------------------------------------
+
+class GaussianBandit:
+    # arm a pays a reward drawn from a normal distribution with mean means[a] and
+    # standard deviation stds[a]. every pull draws noise for all arms and pays the
+    # chosen one, so two agents with the same seed face the same draws
+
+    def __init__(self, means, stds, seed):
+        self.means = np.asarray(means, dtype=float)
+        self.stds = np.asarray(stds, dtype=float)
+        self.best_mean = float(self.means.max())
+        self.rng = np.random.default_rng(seed)
+        self.noise = np.zeros((0, len(self.means)))
+        self.next = 0
+
+    def pull(self, arm):
+        # standard normal noise, drawn 1,000 pulls at a time
+        if self.next == len(self.noise):
+            self.noise = self.rng.standard_normal((1000, len(self.means)))
+            self.next = 0
+        z = self.noise[self.next, arm]
+        self.next += 1
+        return self.means[arm] + self.stds[arm] * z
+
+
+def choose_epsilon_greedy(estimates, epsilon, rng):
+    # a random arm with probability epsilon, otherwise the arm with the largest estimate
+    if rng.random() < epsilon:
+        return int(rng.integers(len(estimates)))
+    return int(np.argmax(estimates))
+
+
+def choose_ucb(estimates, counts, t, c):
+    # the arm with the largest estimate plus exploration bonus c * sqrt(ln t / n(a)),
+    # where t is the number of pulls so far
+    return int(np.argmax(estimates + c * np.sqrt(np.log(t) / counts)))
+
+
+def run_bandit(agent, means, stds, steps, seed, epsilon=0.1, c=2.0):
+    # one run of "epsilon-greedy" or "ucb" on a gaussian bandit. the estimate of each
+    # arm is the mean of the rewards it has paid so far
+    bandit = GaussianBandit(means, stds, seed)
+    rng = np.random.default_rng([seed, 1])
+    k = len(bandit.means)
+    estimates = np.zeros(k)
+    counts = np.zeros(k)
+    rewards = np.zeros(steps)
+    arms = np.zeros(steps, dtype=int)
+    history = np.zeros((steps, k))
+    for t in range(steps):
+        if t < k:
+            # pull every arm once, so every estimate starts from one reward
+            arm = t
+        elif agent == "epsilon-greedy":
+            arm = choose_epsilon_greedy(estimates, epsilon, rng)
+        elif agent == "ucb":
+            arm = choose_ucb(estimates, counts, t, c)
+        else:
+            raise ValueError(f"unknown agent {agent!r}")
+        reward = bandit.pull(arm)
+
+        # running mean of the rewards of this arm
+        counts[arm] += 1
+        estimates[arm] += (reward - estimates[arm]) / counts[arm]
+
+        rewards[t] = reward
+        arms[t] = arm
+        history[t] = estimates
+    return {"rewards": rewards, "arms": arms, "estimates": history, "best_mean": bandit.best_mean}
