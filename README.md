@@ -4,13 +4,13 @@ CS-4103 Fundamentals of Machine Learning, University of Tulsa
 
 ## What is here
 
-- `assignment/Assignment 6.1.ipynb`, `assignment/Assignment 6.2.ipynb`, and `assignment/Assignment 6.3.ipynb`, the three notebooks you complete. 6.1 runs tabular Q-learning on a small FrozenLake grid world. 6.2 runs DQN and REINFORCE on CartPole and LunarLander and compares them. 6.3 compares epsilon-greedy and UCB on a multi-armed bandit.
+- `assignment/Assignment 6.1.ipynb`, `assignment/Assignment 6.2.ipynb`, and `assignment/Assignment 6.3.ipynb`, the three notebooks you complete. 6.1 compares epsilon-greedy and UCB on a multi-armed bandit. 6.2 runs tabular Q-learning on a small FrozenLake grid world. 6.3, Generalization in RL, runs DQN, a value-based method, and REINFORCE, a policy-based method, on CartPole and LunarLander and compares them.
 - `assignment/rl_agents.py`, the module that holds the algorithms and the bandit. All three notebooks import it. Read it, but do not change it.
 - `assignment/Project 6 - Reinforcement Learning.pdf`, the project spec. The same PDF is posted on Harvey.
 
-Adapted from Assignment 4, Reinforcement Learning, of the University of Waterloo CS486/686 Introduction to Artificial Intelligence course (Winter 2026), including its DQN code. The REINFORCE code is adapted from the [PyTorch examples](https://github.com/pytorch/examples/tree/main/reinforcement_learning) (BSD 3-Clause License; the notice is in `rl_agents.py`). The environments come from [Gymnasium](https://gymnasium.farama.org/).
+Assignment 6.1 is adapted from [Tutorial 2, Learning to Act: Multi-Armed Bandits](https://compneuro.neuromatch.io/tutorials/W3D4_ReinforcementLearning/student/W3D4_Tutorial2.html), of the Neuromatch Academy Computational Neuroscience course, by Neuromatch Academy (content creators Marcelo G Mattar, Eric DeWitt, Matt Krause, Matthew Sargent, Anoop Kulkarni, Sowmya Parthiban, Feryal Behbahani, and Jane Wang), used under the [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/), with changes.
 
-Assignment 6.3 is adapted from [Tutorial 2, Learning to Act: Multi-Armed Bandits](https://compneuro.neuromatch.io/tutorials/W3D4_ReinforcementLearning/student/W3D4_Tutorial2.html), of the Neuromatch Academy Computational Neuroscience course, by Neuromatch Academy (content creators Marcelo G Mattar, Eric DeWitt, Matt Krause, Matthew Sargent, Anoop Kulkarni, Sowmya Parthiban, Feryal Behbahani, and Jane Wang), used under the [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/), with changes.
+This project is adapted from Assignment 4, Reinforcement Learning, of the University of Waterloo CS486/686 Introduction to Artificial Intelligence course (Winter 2026), including its DQN code. The REINFORCE code is adapted from the [PyTorch examples](https://github.com/pytorch/examples/tree/main/reinforcement_learning) (BSD 3-Clause License; the notice is in `rl_agents.py`). The environments come from [Gymnasium](https://gymnasium.farama.org/).
 
 ## Running in Colab
 
